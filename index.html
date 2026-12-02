@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keplers 2. Gesetz: der Flächensatz – interaktiv erklärt</title>
+  <meta name="description" content="Interaktive Lernseite zum 2. Keplerschen Gesetz: In gleichen Zeiten überstreicht der Fahrstrahl gleich große Flächen. Mit exakt berechneter Animation und Quiz.">
+  <meta name="theme-color" content="#0a1330">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="springen" href="#animation">Direkt zur Animation</a>
+
+  <header class="kopf">
+    <a class="marke" href="#start" aria-label="Keplers 2. Gesetz, zum Seitenanfang">
+      <svg class="marke-zeichen" viewBox="0 0 32 32" aria-hidden="true">
+        <ellipse cx="16" cy="16" rx="13" ry="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M7.1 16 L3 16 A13 9.5 0 0 1 6.9 9.2 Z" fill="var(--a)"/>
+        <circle cx="7.1" cy="16" r="2.6" fill="var(--sonne)"/>
+      </svg>
+      <span>Keplers 2. Gesetz</span>
+    </a>
+    <nav class="kopf-nav" aria-label="Abschnitte">
+      <a href="#animation">Animation</a>
+      <a href="#gesetz">Das Gesetz</a>
+      <a href="#warum">Warum?</a>
+      <a href="#bedeutung">Bedeutung</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <main id="start">
+    <!-- Einstieg -->
+    <section class="einstieg" aria-labelledby="titel">
+      <svg class="einstieg-bahn" viewBox="0 0 800 640" aria-hidden="true" focusable="false">
+        <ellipse cx="400" cy="320" rx="380" ry="304" />
+        <path class="einstieg-flaeche einstieg-a" d="M172.0 320.0L86.6 148.1L82.4 153.0L78.4 158.1L74.5 163.2L70.7 168.3L67.0 173.6L63.5 178.8L60.0 184.2L56.8 189.6L53.6 195.0L50.6 200.5L47.7 206.0L45.0 211.6L42.4 217.2L39.9 222.9L37.6 228.6L35.4 234.3L33.4 240.1L31.5 245.9L29.7 251.7L28.1 257.5L26.6 263.4L25.3 269.3L24.1 275.2L23.1 281.2L22.2 287.1L21.5 293.1L20.9 299.0L20.5 305.0L20.2 311.0L20.0 317.0L20.0 323.0L20.2 329.0L20.5 335.0L20.9 341.0L21.5 346.9L22.2 352.9L23.1 358.8L24.1 364.8L25.3 370.7L26.6 376.6L28.1 382.5L29.7 388.3L31.5 394.1L33.4 399.9L35.4 405.7L37.6 411.4L39.9 417.1L42.4 422.8L45.0 428.4L47.7 434.0L50.6 439.5L53.6 445.0L56.8 450.4L60.0 455.8L63.5 461.2L67.0 466.4L70.7 471.7L74.5 476.8L78.4 481.9L82.4 487.0L86.6 491.9Z" />
+        <path class="einstieg-flaeche einstieg-b" d="M172.0 320.0L774.9 369.6L776.0 363.8L777.0 358.0L777.9 352.2L778.6 346.3L779.1 340.5L779.6 334.6L779.8 328.8L780.0 322.9L780.0 317.1L779.8 311.2L779.6 305.4L779.1 299.5L778.6 293.7L777.9 287.8L777.0 282.0L776.0 276.2L774.9 270.4Z" />
+        <circle class="einstieg-sonne" cx="172" cy="320" r="10" />
+      </svg>
+      <div class="einstieg-text">
+        <h1 id="titel">Gleiche Zeiten,<br>gleiche Flächen.</h1>
+        <p class="gesetz-satz">
+          <strong>Das 2. Keplersche Gesetz:</strong> In gleichen Zeitabschnitten überstreicht die
+          Verbindungslinie zwischen Sonne und Planet gleich große Flächen.
+        </p>
+        <div class="einstieg-aktionen">
+          <a class="knopf knopf-haupt" href="#labor">Animation ausprobieren</a>
+          <a class="knopf knopf-leise" href="#quiz">Zum Quiz</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Labor: das Herzstück -->
+    <section class="abschnitt labor-abschnitt" id="animation" aria-labelledby="labor-titel">
+      <div class="abschnitt-kopf">
+        <h2 id="labor-titel">Selbst ausprobieren</h2>
+        <p>Der Planet läuft hier genau so, wie Kepler es beschrieben hat: mal schnell, mal langsam. Vergleiche, welche Flächen er in gleich langen Zeitabschnitten überstreicht.</p>
+      </div>
+
+      <div class="labor" id="labor" data-modus="vergleich" data-art="nacheinander">
+        <div class="modi" role="tablist" aria-label="Ansicht wählen">
+          <button type="button" role="tab" class="modus" id="tab-vergleich" data-modus="vergleich" aria-selected="true" aria-controls="labor-flaeche">Vergleichen</button>
+          <button type="button" role="tab" class="modus" id="tab-tempo" data-modus="tempo" aria-selected="false" aria-controls="labor-flaeche" tabindex="-1">Tempo</button>
+          <button type="button" role="tab" class="modus" id="tab-umlauf" data-modus="umlauf" aria-selected="false" aria-controls="labor-flaeche" tabindex="-1"><span class="modus-lang">Ganzer </span>Umlauf</button>
+        </div>
+
+        <div class="labor-flaeche" id="labor-flaeche" role="tabpanel" aria-labelledby="tab-vergleich">
+          <div class="buehne-rahmen">
+            <svg class="buehne" id="buehne" tabindex="0" role="img" aria-label="Animation der elliptischen Planetenbahn mit Sonne, Planet, Fahrstrahl und überstrichenen Flächen. Leertaste: Abspielen oder Pause, Pfeil nach rechts: ein Schritt."></svg>
+          </div>
+
+          <div class="labor-seite">
+            <div class="steuerung">
+              <button type="button" class="knopf knopf-haupt knopf-play" id="knopf-play" aria-label="Abspielen">
+                <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+                <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+                <span class="play-text">Abspielen</span>
+              </button>
+              <button type="button" class="knopf knopf-icon" id="knopf-zurueck" aria-label="Zurücksetzen" title="Zurücksetzen">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 9.3l1.9-.6A5 5 0 1 0 12 7h-1.8l2.3 2.3-1.4 1.4L6.4 6l4.7-4.7 1.4 1.4L10.2 5z"/></svg>
+              </button>
+              <button type="button" class="knopf knopf-icon knopf-schritt" id="knopf-schritt" title="Einen Zeitabschnitt weiter" aria-label="Schritt: einen Zeitabschnitt weiter">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7zM16.5 5h2.5v14h-2.5z"/></svg>
+                <span class="schritt-text" aria-hidden="true">Schritt</span>
+              </button>
+            </div>
+
+            <!-- Anzeige: Vergleichen -->
+            <div class="anzeige anzeige-vergleich" data-nur="vergleich">
+              <p class="anzeige-titel">Fläche in Prozent der ganzen Ellipse</p>
+              <div class="vergleich-zeile" data-flaeche="a">
+                <span class="vz-name">A</span>
+                <span class="vz-balken"><span class="vz-fuellung"></span></span>
+                <span class="vz-wert"><span class="vz-prozent">0,0</span>&#8239;%</span>
+              </div>
+              <div class="vergleich-zeile" data-flaeche="b">
+                <span class="vz-name">B</span>
+                <span class="vz-balken"><span class="vz-fuellung"></span></span>
+                <span class="vz-wert"><span class="vz-prozent">0,0</span>&#8239;%</span>
+              </div>
+              <p class="vz-wege"><span>Weg in A: <strong class="vd-weg-a">0 Mio. km</strong></span><span>Weg in B: <strong class="vd-weg-b">0 Mio. km</strong></span></p>
+            </div>
+
+            <!-- Anzeige: Geschwindigkeit -->
+            <div class="anzeige anzeige-tempo" data-nur="tempo" hidden>
+              <dl class="messwerte">
+                <div><dt>Abstand zur Sonne</dt><dd><span class="mw-abstand">–</span> Mio.&#8239;km</dd></div>
+                <div><dt>Bahngeschwindigkeit</dt><dd><span class="mw-tempo">–</span> km/s</dd></div>
+              </dl>
+              <div class="tempo-skala" aria-hidden="true"><span class="tempo-fuellung"></span></div>
+              <p class="anzeige-legende"><span class="punkt-symbol" aria-hidden="true"></span> Punkte: Position des Planeten jeden halben Monat</p>
+            </div>
+
+            <!-- Anzeige: Ganzer Umlauf -->
+            <div class="anzeige anzeige-umlauf" data-nur="umlauf" hidden>
+              <div class="diagramm">
+                <p class="diagramm-titel">Fläche je Abschnitt</p>
+                <div class="diagramm-balken" id="diagramm-flaeche" aria-hidden="true"></div>
+              </div>
+              <div class="diagramm">
+                <p class="diagramm-titel">Weg je Abschnitt</p>
+                <div class="diagramm-balken" id="diagramm-weg" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <p class="erklaerung" id="erklaerung" aria-live="polite"></p>
+
+            <div class="zeitregler">
+              <label for="zeit">Planet von Hand bewegen</label>
+              <input type="range" id="zeit" min="0" max="12" step="0.01" value="0">
+              <output id="zeit-wert" for="zeit">0,0 Monate</output>
+            </div>
+
+            <div class="optionen" data-nur="vergleich">
+              <div class="umschalter" role="radiogroup" aria-label="Abspielart">
+                <button type="button" role="radio" aria-checked="true" data-art="nacheinander">Nacheinander</button>
+                <button type="button" role="radio" aria-checked="false" data-art="gleichzeitig">Gleichzeitig</button>
+              </div>
+              <button type="button" class="knopf knopf-leise knopf-klein" id="knopf-wuerfeln">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h14V5zm3 1.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm8 8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-4-4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>
+                Andere Abschnitte
+              </button>
+            </div>
+
+            <div class="optionen" data-nur="umlauf" hidden>
+              <div class="umschalter" role="radiogroup" aria-label="Anzahl der Zeitabschnitte">
+                <button type="button" role="radio" aria-checked="false" data-anzahl="4">4 Abschnitte</button>
+                <button type="button" role="radio" aria-checked="false" data-anzahl="8">8</button>
+                <button type="button" role="radio" aria-checked="true" data-anzahl="12">12</button>
+              </div>
+            </div>
+
+            <div class="optionen optionen-tempo">
+              <div class="tempo-wahl" role="radiogroup" aria-label="Tempo">
+                <span class="tempo-label" aria-hidden="true">Tempo</span>
+                <button type="button" role="radio" aria-checked="false" data-tempo="0.25" aria-label="Viertel Tempo">¼×</button>
+                <button type="button" role="radio" aria-checked="false" data-tempo="0.5" aria-label="Halbes Tempo">½×</button>
+                <button type="button" role="radio" aria-checked="true" data-tempo="1" aria-label="Normales Tempo">1×</button>
+                <button type="button" role="radio" aria-checked="false" data-tempo="2" aria-label="Doppeltes Tempo">2×</button>
+              </div>
+            </div>
+
+            <p class="buehne-hinweis" id="buehne-hinweis">Zur Verdeutlichung ist die Bahn stark gestreckt. Echte Planetenbahnen sind fast kreisförmig.</p>
+
+            <details class="einstellungen">
+              <summary>Bahnform ändern</summary>
+              <div class="einstellungen-inhalt">
+                <label class="regler-zeile" for="exzentrizitaet">
+                  <span>Wie stark ist die Bahn gestreckt?</span>
+                  <output id="e-wert" for="exzentrizitaet">e = 0,60</output>
+                </label>
+                <input type="range" id="exzentrizitaet" min="0" max="0.8" step="0.01" value="0.6" aria-describedby="e-erklaerung">
+                <div class="regler-enden" aria-hidden="true"><span>Kreis</span><span>stark gestreckt</span></div>
+                <div class="schnellwahl">
+                  <button type="button" class="chip" data-e="0">Kreis</button>
+                  <button type="button" class="chip" data-e="0.017">Erdbahn</button>
+                  <button type="button" class="chip" data-e="0.6">Stark gestreckt</button>
+                </div>
+                <p class="klein" id="e-erklaerung">Die Exzentrizität e gibt an, wie stark die Ellipse gestreckt ist: e = 0 ist ein Kreis. Die echte Erdbahn hat e = 0,017 und sieht aus wie ein Kreis.</p>
+                <div class="dauer-wahl" data-nur="vergleich">
+                  <p class="regler-zeile"><span>Länge der Zeitabschnitte</span></p>
+                  <div class="umschalter" role="radiogroup" aria-label="Länge der Zeitabschnitte">
+                    <button type="button" role="radio" aria-checked="false" data-dauer="0.5">½ Monat</button>
+                    <button type="button" role="radio" aria-checked="true" data-dauer="1">1 Monat</button>
+                    <button type="button" role="radio" aria-checked="false" data-dauer="2">2 Monate</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Das Gesetz genauer -->
+    <section class="abschnitt" id="gesetz" aria-labelledby="gesetz-titel">
+      <div class="abschnitt-kopf">
+        <h2 id="gesetz-titel">Das Gesetz genauer</h2>
+      </div>
+      <div class="zweispaltig">
+        <div class="text">
+          <p>Planeten umkreisen die Sonne auf Ellipsen, also auf „gestreckten Kreisen“. Die Sonne steht dabei nicht in der Mitte, sondern in einem der beiden Brennpunkte der Ellipse. Deshalb ändert sich der Abstand zwischen Sonne und Planet während eines Umlaufs ständig. Das ist Keplers 1.&nbsp;Gesetz. Das 2.&nbsp;Gesetz baut darauf auf.</p>
+          <dl class="begriffe">
+            <div>
+              <dt>Fahrstrahl</dt>
+              <dd>die gedachte Verbindungslinie von der Sonne zum Planeten, auch Leitstrahl genannt. Sie wandert mit dem Planeten mit und überstreicht dabei eine Fläche.</dd>
+            </div>
+            <div>
+              <dt>Perihel</dt>
+              <dd>der Punkt der Bahn, der der Sonne am nächsten ist</dd>
+            </div>
+            <div>
+              <dt>Aphel</dt>
+              <dd>der Punkt der Bahn, der am weitesten von der Sonne entfernt ist</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="grafik">
+          <svg id="grafik-begriffe" class="grafik-svg" role="img" aria-label="Skizze: Ellipsenbahn mit der Sonne in einem Brennpunkt, dem zweiten, leeren Brennpunkt, dem Planeten, dem Fahrstrahl und der überstrichenen Fläche. Links liegt das Perihel, rechts das Aphel."></svg>
+        </figure>
+      </div>
+
+      <div class="formel-block">
+        <div class="formel" role="math" aria-label="Delta A durch Delta t gleich konstant">
+          <span class="bruch"><span>ΔA</span><span>Δt</span></span>
+          <span class="formel-gleich">=</span>
+          <span>konstant</span>
+        </div>
+        <div class="formel-text">
+          <p><strong>ΔA</strong> ist die Fläche, die der Fahrstrahl überstreicht, <strong>Δt</strong> die Zeit, die er dafür braucht. Das Zeichen Δ (gesprochen „Delta“) steht für „ein Stück von“ bzw. „eine Änderung von“.</p>
+          <p>Der Bruch bedeutet <em>Fläche pro Zeit</em>, und die ist überall auf der Bahn gleich groß. Für zwei gleich lange Zeitabschnitte (Δt<sub>1</sub> = Δt<sub>2</sub>) sind deshalb auch die Flächen gleich (A<sub>1</sub> = A<sub>2</sub>). Doppelte Zeit heißt doppelte Fläche. Weil es um Flächen geht, heißt das Gesetz auch <strong>Flächensatz</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warum schneller? -->
+    <section class="abschnitt" id="warum" aria-labelledby="warum-titel">
+      <div class="abschnitt-kopf">
+        <h2 id="warum-titel">Warum ist der Planet in Sonnen&shy;nähe schneller?</h2>
+        <p>Dafür gibt es zwei anschauliche Erklärungen: eine geometrische und eine mit der Anziehungskraft der Sonne.</p>
+      </div>
+
+      <div class="zweispaltig">
+        <div class="text">
+          <h3>Kurzer Fahrstrahl, langer Weg</h3>
+          <p>Im Perihel und im Aphel sieht die überstrichene Fläche fast aus wie ein schmales Dreieck. Seine Fläche ist ½&nbsp;·&nbsp;r&nbsp;·&nbsp;s, dabei ist <strong>r</strong> die Länge des Fahrstrahls und <strong>s</strong> der Weg, den der Planet zurücklegt.</p>
+          <p>Damit die Fläche gleich groß bleibt, muss bei einem kurzen Fahrstrahl der Weg lang sein: halber Abstand, doppelter Weg. Mehr Weg in derselben Zeit heißt: Der Planet ist schneller.</p>
+          <p class="hinweis-probieren">Verändere den Abstand und beobachte den Weg:</p>
+        </div>
+        <figure class="grafik grafik-dreieck">
+          <svg id="grafik-dreieck" class="grafik-svg" role="img" aria-label="Dreieck aus Fahrstrahl r und Weg s mit gleichbleibender Fläche"></svg>
+          <div class="dreieck-regler">
+            <label for="dreieck-r">Abstand zur Sonne (Länge r)</label>
+            <input type="range" id="dreieck-r" min="2" max="6" step="0.1" value="4">
+            <p class="dreieck-werte" aria-live="polite">
+              r = <span id="dreieck-r-wert">4,0</span> Kästchen,
+              s = <span id="dreieck-s-wert">3,0</span> Kästchen,
+              Fläche ½·r·s = <strong>6 Kästchen</strong>
+            </p>
+          </div>
+        </figure>
+      </div>
+
+      <div class="zweispaltig zweispaltig-tausch">
+        <div class="text">
+          <h3>Die Sonne zieht mit oder bremst</h3>
+          <p>Die Sonne zieht den Planeten immer zu sich hin. Auf dem Weg <em>zur</em> Sonne zieht sie ein Stück weit in Bewegungsrichtung mit: Der Planet wird schneller, wie ein Rad, das bergab rollt.</p>
+          <p>Auf dem Weg <em>weg</em> von der Sonne zieht sie schräg nach hinten: Der Planet wird langsamer, wie ein Rad, das bergauf rollt. Am schnellsten ist er deshalb im Perihel, am langsamsten im Aphel.</p>
+          <p>Bei einer Kreisbahn bleibt der Abstand zur Sonne immer gleich. Dann bleibt auch die Geschwindigkeit gleich, und gleiche Zeiten ergeben gleich große „Tortenstücke“.</p>
+        </div>
+        <figure class="grafik">
+          <svg id="grafik-kraft" class="grafik-svg" role="img" aria-label="Skizze: Oben bewegt sich der Planet auf die Sonne zu, die Anziehung zeigt schräg nach vorn, er wird schneller. Unten entfernt er sich, die Anziehung zeigt schräg nach hinten, er wird langsamer."></svg>
+          <figcaption class="grafik-legende">
+            <span><i class="legende-pfeil legende-tempo"></i>Bewegungsrichtung und Tempo</span>
+            <span><i class="legende-pfeil legende-kraft"></i>Anziehung der Sonne</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <details class="vertiefung">
+        <summary>Für Interessierte: Wie rechnet die Animation?</summary>
+        <div class="vertiefung-inhalt">
+          <p>Die Animation lässt den Planeten nicht einfach mit fester Geschwindigkeit laufen. Für jeden Zeitpunkt berechnet sie seine genaue Position mit der <strong>Kepler-Gleichung</strong>:</p>
+          <p class="formel-klein">M = E − e · sin E</p>
+          <p>Dabei wächst M gleichmäßig mit der Zeit (ein voller Umlauf entspricht 360°). E ist ein Winkel, aus dem sich der Ort auf der Ellipse ergibt, und e ist die Exzentrizität, also wie stark die Bahn gestreckt ist. Die Gleichung lässt sich nicht direkt nach E auflösen. Der Computer probiert deshalb schrittweise immer bessere Werte aus (Newton-Verfahren), bis das Ergebnis auf viele Nachkommastellen stimmt.</p>
+          <p>Die farbigen Flächen setzt die Animation aus vielen schmalen Dreiecken zusammen und <strong>misst</strong> ihren Inhalt. Die angezeigten Prozentwerte sind also nachgemessen und nicht einfach hineingeschrieben. Die Geschwindigkeit folgt aus dem Abstand zur Sonne. Die Zahlen gelten für eine Bahn so groß wie die Erdbahn mit einer Umlaufzeit von einem Jahr.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Bedeutung -->
+    <section class="abschnitt" id="bedeutung" aria-labelledby="bedeutung-titel">
+      <div class="abschnitt-kopf">
+        <h2 id="bedeutung-titel">Was das Gesetz für die Planeten bedeutet</h2>
+      </div>
+      <div class="bedeutung-raster">
+        <article class="bedeutung">
+          <h3>Die Erde ist im Januar am schnellsten</h3>
+          <p>Um den 3.&nbsp;Januar ist die Erde der Sonne am nächsten (rund 147&nbsp;Mio.&nbsp;km) und mit gut 30&nbsp;km/s am schnellsten. Um den 4.&nbsp;Juli ist sie am weitesten weg (rund 152&nbsp;Mio.&nbsp;km) und etwa 1&nbsp;km/s langsamer. Deshalb ist das Sommerhalbjahr auf der Nordhalbkugel rund eine Woche länger als das Winterhalbjahr.</p>
+          <p class="klein">Die Jahreszeiten selbst entstehen durch die Neigung der Erdachse, nicht durch den Abstand zur Sonne.</p>
+        </article>
+        <article class="bedeutung">
+          <h3>Kometen rasen und kriechen</h3>
+          <p>Der Halleysche Komet hat eine sehr stark gestreckte Bahn. In Sonnennähe ist er rund 55&nbsp;km/s schnell, ganz draußen jenseits der Neptunbahn nicht einmal 1&nbsp;km/s. Nur wenige Monate seiner etwa 76&nbsp;Jahre dauernden Runde verbringt er in Sonnennähe. Dann ist er von der Erde aus zu sehen.</p>
+        </article>
+        <article class="bedeutung">
+          <h3>Es gilt für alles, was kreist</h3>
+          <p>Der Flächensatz gilt nicht nur für Planeten, sondern auch für Monde um ihren Planeten und für Satelliten um die Erde. Isaac Newton zeigte 1687 den Grund: Die Anziehungskraft zeigt immer genau zum Zentralkörper. Eine solche Kraft macht den Körper schneller oder langsamer, aber die überstrichene Fläche pro Zeit bleibt gleich.</p>
+        </article>
+        <article class="bedeutung">
+          <h3>Gefunden in Messdaten</h3>
+          <p>Johannes Kepler entdeckte das Gesetz, als er die sehr genauen Beobachtungen des Planeten Mars von Tycho Brahe auswertete. Er veröffentlichte es 1609 in seinem Buch „Astronomia Nova“ („Neue Astronomie“). Damit war klar: Planeten bewegen sich nicht gleichmäßig.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="abschnitt" id="quiz" aria-labelledby="quiz-titel">
+      <div class="abschnitt-kopf">
+        <h2 id="quiz-titel">Teste dein Verständnis</h2>
+        <p>Fünf Fragen, kein Rechnen. Nach jeder Antwort erfährst du, warum sie stimmt oder nicht.</p>
+      </div>
+      <div class="quiz" id="quiz-box">
+        <noscript><p>Für das Quiz und die Animation muss JavaScript eingeschaltet sein.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <p>Zum Weiterlesen: <a href="https://www.leifiphysik.de/astronomie/planetensystem/grundwissen/keplersche-gesetze" rel="noopener">Keplersche Gesetze bei LEIFIphysik</a></p>
+    <p class="klein">In der Animation ist die Bahn zur Verdeutlichung stark gestreckt. Die Zahlenwerte gelten für eine Bahn von der Größe der Erdbahn. Schrift: Archivo (SIL Open Font License). Diese Seite verwendet keine Cookies und lädt nichts von fremden Servern.</p>
+  </footer>
+
+  <script src="js/physik.js"></script>
+  <script src="js/labor.js"></script>
+  <script src="js/grafiken.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
