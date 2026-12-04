@@ -1,0 +1,588 @@
+/* Präsentation – gleiche Gestaltung wie die Lernseite (Nachtblau, Archivo, feste Farbbedeutungen).
+   Die Folien sind 1920 × 1080 groß und werden passend skaliert. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
+  font-display: swap;
+}
+
+:root {
+  --nacht: #0a1330;
+  --tiefe: #050b1f;
+  --tafel: #0f1b3f;
+  --karte: #0c1738;
+  --tafel-hell: #142451;
+  --linie: #26386a;
+  --linie-hell: #3a5089;
+  --text: #e9eef8;
+  --text-2: #a8b4d2;
+  --sonne: #ffc857;
+  --a: #ff8461;
+  --b: #3fd8c4;
+  --umlauf: #a898ff;
+  --regie: #f2a98f;
+  --schrift: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --kurve: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: dark;
+}
+
+[data-person="1"] { --person: var(--sonne); }
+[data-person="2"] { --person: var(--a); }
+[data-person="3"] { --person: var(--b); }
+[data-person="4"] { --person: var(--umlauf); }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--tiefe);
+  color: var(--text);
+  font-family: var(--schrift);
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--sonne); outline-offset: 3px; border-radius: 6px; }
+
+.nur-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05em 0.45em;
+  border: 1px solid var(--linie-hell);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--tafel-hell);
+  font: 600 0.85em/1.4 var(--schrift);
+  text-align: center;
+}
+
+/* ---------- Grundgerüst ---------- */
+.rahmen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+body.mit-notizen .rahmen { grid-template-rows: minmax(0, 1fr) minmax(9rem, 34vh); }
+
+.buehne { position: relative; overflow: hidden; min-height: 0; }
+
+.leinwand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--skala, 0.5));
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 0%, rgba(58, 80, 160, 0.26), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 0% 100%, rgba(58, 80, 160, 0.12), transparent 70%),
+    url("../bilder/sterne.svg") 0 0 / 720px 720px,
+    var(--nacht);
+  transition: opacity 0.3s;
+  font-stretch: 100%;
+}
+.schwarzbild { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.buehne.schwarz .schwarzbild { opacity: 1; }
+body.ruhig .buehne { cursor: none; }
+
+/* ---------- Folien ---------- */
+.folie {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 92px 120px 100px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+.folie.aktiv { opacity: 1; visibility: visible; transition: opacity 0.55s ease; }
+.notiz { display: none; }
+
+.auftritt {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s var(--kurve), transform 0.8s var(--kurve);
+  transition-delay: calc(140ms + var(--i, 0) * 120ms);
+}
+.folie.aktiv .auftritt { opacity: 1; transform: none; }
+
+.folie h1, .folie h2, .folie h3 { margin: 0; font-weight: 640; line-height: 1.06; letter-spacing: -0.01em; }
+
+.folie-titel {
+  font-size: 64px;
+  font-stretch: 115%;
+  margin-bottom: 48px !important;
+}
+.folie-titel::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 7px;
+  margin-top: 22px;
+  border-radius: 4px;
+  background: var(--person, var(--sonne));
+}
+
+.raster { flex: 1; min-height: 0; display: grid; gap: 70px; align-items: center; align-content: center; padding-bottom: 20px; }
+.raster-begriffe { grid-template-columns: 760px 840px; gap: 80px; }
+.raster-bild-links { grid-template-columns: 1120px minmax(0, 1fr); }
+.raster-bild-rechts { grid-template-columns: minmax(0, 1fr) 920px; }
+.raster-drei { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 60px; align-items: stretch; }
+.raster-zusammenfassung { grid-template-columns: minmax(0, 1fr) 520px; gap: 60px; }
+
+.spalte { min-width: 0; }
+
+/* Stichpunkte */
+.folie ul { list-style: none; margin: 0; padding: 0; }
+.folie ul li {
+  position: relative;
+  padding-left: 40px;
+  font-size: 38px;
+  line-height: 1.38;
+  margin-bottom: 8px;
+}
+.folie ul li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0.56em;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--text-2);
+}
+.gruppe { margin-bottom: 44px; }
+.gruppe h3 { font-size: 40px; font-stretch: 105%; margin-bottom: 12px; }
+.farbe-a { color: var(--a); }
+.farbe-b { color: var(--b); }
+.farbe-sonne { color: var(--sonne); }
+.merksatz {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 650;
+  font-stretch: 105%;
+  line-height: 1.3;
+  color: var(--sonne);
+}
+.punkte .gruppe:last-of-type { margin-bottom: 52px; }
+.punkte > .gruppe:last-child { margin-bottom: 0; }
+
+/* Animationen */
+.szene { position: relative; }
+.szene canvas { display: block; cursor: pointer; }
+.szene-knopf {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--linie-hell);
+  background: rgba(10, 19, 48, 0.85);
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.szene-knopf svg { width: 28px; height: 28px; fill: currentColor; }
+.szene-knopf .i-play { display: none; }
+.szene.pausiert .szene-knopf .i-play { display: block; }
+.szene.pausiert .szene-knopf .i-pause { display: none; }
+.szene:hover .szene-knopf, .szene-knopf:focus-visible { opacity: 0.95; }
+.szene.pausiert .szene-knopf { opacity: 0.8; }
+body.ruhig .szene:not(.pausiert) .szene-knopf { opacity: 0; }
+
+/* Folie 1: Titel */
+.folie.folie-start {
+  display: grid;
+  grid-template-columns: 780px 900px;
+  gap: 0 0;
+  align-items: center;
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+.folie-start .szene { margin-left: -20px; }
+.kicker {
+  margin: 0 0 34px;
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sonne);
+}
+.folie-start h1 {
+  font-size: 100px;
+  font-stretch: 115%;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.unterzeile {
+  margin: 40px 0 0;
+  font-size: 46px;
+  line-height: 1.3;
+  color: var(--text-2);
+  max-width: 720px;
+}
+.folie ul.namen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 44px;
+  margin-top: 90px;
+}
+.folie ul.namen li { font-size: 36px; font-weight: 560; padding-left: 34px; margin: 0; }
+.folie ul.namen li::before { width: 18px; height: 18px; top: 0.42em; left: 0; background: var(--person); }
+
+/* Folie 2 */
+.gesetz {
+  margin: 0 0 48px;
+  padding: 34px 42px 36px 46px;
+  border: 2px solid var(--linie);
+  border-left: 9px solid var(--sonne);
+  border-radius: 22px;
+  background: rgba(12, 23, 56, 0.88);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.begriffe { margin: 0; display: grid; gap: 24px; }
+.begriffe dt {
+  font-size: 28px;
+  font-weight: 700;
+  font-stretch: 115%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sonne);
+}
+.begriffe dd { margin: 2px 0 0; font-size: 36px; }
+
+/* Folie 4 */
+.formel-karte {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 36px 44px;
+  border: 2px solid var(--linie);
+  border-radius: 26px;
+  background: rgba(12, 23, 56, 0.9);
+  margin-bottom: 48px;
+  font-stretch: 125%;
+  font-weight: 650;
+}
+.bruch { display: inline-flex; flex-direction: column; align-items: center; font-size: 88px; line-height: 1; }
+.bruchstrich { display: block; align-self: stretch; height: 8px; margin: 14px 0 12px; border-radius: 4px; background: var(--sonne); }
+.gleich { font-size: 80px; color: var(--text-2); font-weight: 500; }
+.konstant { font-size: 70px; }
+.legende { margin: 0 0 40px; display: grid; gap: 10px; }
+.legende div { display: grid; grid-template-columns: 200px 1fr; align-items: baseline; }
+.legende dt { font-size: 36px; font-weight: 700; font-stretch: 115%; color: var(--sonne); }
+.legende dd { margin: 0; font-size: 36px; }
+
+/* Folie 6 */
+.karte {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 28px 30px;
+  border: 2px solid var(--linie);
+  border-radius: 24px;
+  background: rgba(12, 23, 56, 0.9);
+}
+.karte h3 { font-size: 40px; font-stretch: 115%; color: var(--sonne); margin-bottom: 18px; }
+.karte .szene { margin: 8px 0 34px; }
+.karte .szene-knopf { width: 48px; height: 48px; right: 4px; top: 4px; }
+.karte ul li { font-size: 34px; }
+
+/* Folie 7 */
+.kernsaetze { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
+.kernsaetze li { display: flex; align-items: center; gap: 40px; font-size: 46px; font-weight: 560; line-height: 1.25; }
+.kernsaetze svg {
+  flex: none;
+  width: 116px;
+  height: 116px;
+  padding: 6px;
+  border: 2px solid var(--linie);
+  border-radius: 50%;
+  background: var(--karte);
+}
+
+/* Folie 8 */
+.folie-qr { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 80px; align-items: center; }
+.qr-text .folie-titel { font-size: 88px; margin-bottom: 44px !important; }
+.qr-aufruf { margin: 0 0 30px; font-size: 42px; font-weight: 600; color: var(--sonne); }
+.folie ul.liste-gross li { font-size: 40px; margin-bottom: 14px; }
+.danke { margin: 64px 0 0; font-size: 56px; font-weight: 650; font-stretch: 120%; }
+.qr-karte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 46px 46px 36px;
+  border-radius: 36px;
+  background: #fff;
+  color: var(--nacht);
+  text-decoration: none;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 0 10px rgba(255, 200, 87, 0.18);
+}
+.qr-karte img { display: block; width: 540px; height: 540px; }
+.qr-karte span { font-size: 27px; font-weight: 700; font-stretch: 105%; }
+.qr-deko {
+  position: absolute;
+  left: -260px;
+  bottom: -330px;
+  width: 1100px;
+  fill: none;
+  stroke: rgba(127, 147, 200, 0.16);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* Fußzeile der Folien */
+.fuss-marke, .fuss-nummer {
+  position: absolute;
+  bottom: 34px;
+  font-size: 24px;
+  color: var(--text-2);
+  transition: opacity 0.4s;
+}
+.fuss-marke { left: 120px; display: flex; align-items: center; gap: 14px; font-weight: 600; font-stretch: 115%; }
+.fuss-marke svg { width: 40px; height: 40px; color: var(--text-2); }
+.fuss-nummer { right: 120px; font-variant-numeric: tabular-nums; }
+.leinwand.ist-titel .fuss-marke, .leinwand.ist-titel .fuss-nummer { opacity: 0; }
+.fortschritt { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: rgba(255, 255, 255, 0.05); }
+.fortschritt span { display: block; height: 100%; width: 0; background: var(--person, var(--sonne)); transition: width 0.6s var(--kurve), background-color 0.6s; }
+
+/* ---------- Steuerleiste ---------- */
+.leiste {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 20;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100vw - 16px);
+  padding: 5px;
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  background: rgba(10, 19, 48, 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.4s, transform 0.4s;
+}
+body.ruhig .leiste { opacity: 0; transform: translate(-50%, 10px); }
+body.mit-notizen .leiste { bottom: calc(34vh + 12px); }
+.lk {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  font-weight: 560;
+  text-decoration: none;
+  cursor: pointer;
+}
+.lk:hover { background: var(--tafel-hell); color: var(--text); }
+.lk[aria-pressed="true"] { background: var(--tafel-hell); color: var(--sonne); }
+.lk svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.zaehler { min-width: 4.2em; text-align: center; font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.trenner { width: 1px; height: 24px; margin: 0 4px; background: var(--linie); }
+
+@media (max-width: 760px) {
+  .leiste { border-radius: 18px; bottom: 10px; }
+  .lk-text { font-size: 0.875rem; padding: 0 8px; }
+  .lk[data-aktion="referent"], .lk[data-aktion="hilfe"], .trenner { display: none; }
+}
+@media (max-width: 520px) {
+  .lk[data-aktion="uebersicht"], .lk[data-aktion="vollbild"] { display: none; }
+}
+
+/* ---------- Sprechtext unter der Folie ---------- */
+.notizfeld {
+  overflow: auto;
+  padding: 14px clamp(16px, 4vw, 40px) 90px;
+  border-top: 1px solid var(--linie);
+  background: #0b1534;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.notizfeld-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin-bottom: 8px; color: var(--text-2); font-size: 0.95rem; }
+.notizfeld-text { max-width: 78ch; }
+.notizfeld-text p, .ref-notiz p { margin: 0 0 0.75em; }
+.regie { font-style: italic; color: var(--regie); }
+.regie::before { content: "Regie: "; font-weight: 600; font-style: normal; }
+.sprecher { display: inline-flex; align-items: center; gap: 0.5em; margin: 0; font-weight: 650; font-stretch: 115%; color: var(--text); font-size: 1.1rem; }
+.punkt { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--person, var(--sonne)); }
+
+/* ---------- Referentenansicht ---------- */
+body[data-ansicht="referent"] .rahmen { grid-template-columns: minmax(0, 1.2fr) minmax(360px, 1fr); grid-template-rows: minmax(0, 1fr); }
+body[data-ansicht="referent"] .buehne { margin: 24px 12px 24px 24px; }
+body[data-ansicht="referent"] .leinwand { border-radius: 20px; box-shadow: 0 0 0 2px var(--linie), 0 24px 60px rgba(0, 0, 0, 0.5); }
+body[data-ansicht="referent"] .tipp { display: none; }
+.referent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding: 24px 28px 22px;
+  border-left: 1px solid var(--linie);
+  background: #0b1534;
+}
+.ref-kopf { display: grid; gap: 4px; }
+.sprecher-gross { font-size: 2rem; }
+.ref-folie { margin: 0; color: var(--text-2); }
+.ref-zeiten { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: end; padding: 14px 18px; border: 1px solid var(--linie); border-radius: 14px; background: var(--tafel); }
+.ref-uhr { display: grid; }
+.ref-uhr span { font-size: 0.8rem; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.08em; }
+.ref-uhr b { font-size: 2.3rem; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ref-uhr small { font-size: 0.85rem; color: var(--text-2); }
+.ref-uhr .drueber, .ref-uhr small.drueber { color: var(--a); }
+.ref-uhr-knoepfe { display: flex; gap: 8px; margin-left: auto; }
+.ref-notiz { flex: 1; min-height: 0; overflow: auto; padding-right: 8px; font-size: 1.35rem; line-height: 1.6; }
+.ref-naechste { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--tafel); color: var(--text-2); }
+.ref-naechste span { color: var(--text); font-weight: 600; margin-right: 0.3em; }
+.wechsel { display: inline-block; margin-left: 0.4em; padding: 0.05em 0.6em; border-radius: 999px; background: var(--person); color: var(--nacht); font-weight: 700; }
+.ref-steuerung { display: flex; gap: 10px; align-items: center; }
+.ref-steuerung .knopf { min-height: 52px; padding: 0 22px; font-size: 1.05rem; }
+.ref-schrift { margin-left: auto; display: flex; gap: 6px; }
+
+.knopf {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--linie-hell);
+  border-radius: 10px;
+  background: var(--tafel-hell);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+.knopf:hover { border-color: var(--text-2); }
+.knopf-haupt { background: var(--sonne); border-color: var(--sonne); color: var(--nacht); }
+.knopf-leise { background: transparent; }
+
+/* ---------- Übersicht und Hilfe ---------- */
+.ueberlagerung {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(5, 11, 31, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.ue-box {
+  width: min(1080px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 24px 26px 28px;
+  border: 1px solid var(--linie);
+  border-radius: 18px;
+  background: var(--tafel);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.hilfe-box { width: min(720px, 100%); }
+.ue-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 18px; }
+.ue-kopf h2 { margin: 0; font-size: 1.6rem; font-stretch: 120%; font-weight: 640; }
+.ue-kopf p { margin: 0; color: var(--text-2); font-size: 0.95rem; flex: 1 1 18rem; }
+.schliessen { margin-left: auto; min-width: 44px; padding: 0; }
+.ue-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.ue-folie {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--linie);
+  border-top: 5px solid var(--person);
+  border-radius: 12px;
+  background: var(--karte);
+  text-align: left;
+  cursor: pointer;
+}
+.ue-folie:hover { border-color: var(--linie-hell); border-top-color: var(--person); background: var(--tafel-hell); }
+.ue-folie.aktiv { box-shadow: 0 0 0 2px var(--sonne); }
+.ue-nr { font-size: 1.8rem; font-weight: 650; font-stretch: 120%; color: var(--text-2); line-height: 1; }
+.ue-titel { font-size: 1.1rem; font-weight: 620; line-height: 1.3; }
+.ue-info { display: inline-flex; align-items: center; gap: 0.5em; color: var(--text-2); font-size: 0.9rem; }
+.tasten { margin: 0; display: grid; gap: 12px; }
+.tasten div { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: 14px; align-items: baseline; }
+.tasten dt { font-weight: 600; }
+.tasten dd { margin: 0; color: var(--text-2); }
+@media (max-width: 600px) { .tasten div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Hinweis beim Start */
+.tipp {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 30;
+  max-width: calc(100vw - 24px);
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  background: rgba(10, 19, 48, 0.9);
+  color: var(--text-2);
+  font-size: 0.9rem;
+  text-align: center;
+  transform: translate(-50%, -8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.4s;
+}
+.tipp.sichtbar { opacity: 1; transform: translate(-50%, 0); }
+
+/* Weniger Bewegung */
+@media (prefers-reduced-motion: reduce) {
+  .folie, .folie.aktiv, .auftritt, .leinwand, .fortschritt span, .leiste, .tipp { transition: none !important; }
+  .auftritt { opacity: 1; transform: none; }
+}
+
+/* ---------- Druck: nur die Sprechtexte ---------- */
+.druck { display: none; }
+@media print {
+  @page { size: A4; margin: 16mm 18mm; }
+  :root { color-scheme: light; }
+  html, body { height: auto; overflow: visible; background: #fff; color: #14182b; }
+  .rahmen, .leiste, .ueberlagerung, .tipp, .nur-sr { display: none !important; }
+  .druck { display: block; font-size: 11pt; line-height: 1.5; }
+  .druck h1 { font-size: 20pt; font-stretch: 120%; margin: 0 0 4pt; }
+  .druck-info { color: #55607a; margin: 0 0 10pt; }
+  .druck table { border-collapse: collapse; margin-bottom: 8pt; }
+  .druck td, .druck th { border-bottom: 1px solid #d6dbe6; padding: 3pt 12pt 3pt 0; text-align: left; }
+  .druck section { break-before: page; }
+  .druck section:first-of-type { break-before: auto; }
+  .druck h2 { font-size: 16pt; font-stretch: 115%; border-bottom: 3px solid #ffc857; padding-bottom: 3pt; margin: 0 0 8pt; }
+  .druck h3 { font-size: 12pt; color: #1d2b6b; margin: 12pt 0 3pt; }
+  .druck h3 small { font-weight: 400; color: #55607a; }
+  .druck p { margin: 0 0 6pt; }
+  .druck .regie { color: #8a4b2e; }
+}

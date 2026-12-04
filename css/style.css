@@ -142,6 +142,7 @@ sub { font-size: 0.72em; line-height: 0; }
 .kopf-nav { display: none; gap: 1.5rem; font-size: 0.9375rem; }
 .kopf-nav a { color: var(--text-2); text-decoration: none; padding: 0.4rem 0; }
 .kopf-nav a:hover { color: var(--text); }
+.kopf-nav .kopf-praes { color: var(--sonne); }
 
 @media (min-width: 820px) {
   .kopf-nav { display: flex; }

@@ -15,6 +15,30 @@ Begleitmaterial zu einer Schulpräsentation: Die Zuhörer öffnen die Seite auf 
 | Warum schneller? | Geometrisch (kurzer Fahrstrahl → langer Weg, mit Schieberegler) und mit der Anziehungskraft; aufklappbarer Zusatz zur Berechnung |
 | Bedeutung | Erde im Januar, Kometen, Monde und Satelliten, Geschichte (Kepler 1609, Newton 1687) |
 | Quiz | 5 Verständnisfragen mit Erklärung zu jeder Antwort, Auswertung und Neustart |
+| Präsentation | eigener Bereich `praesentation/` für den Vortrag (siehe unten) |
+
+## Präsentation
+
+Unter **https://phiro4241.github.io/kepler-flaechensatz/praesentation/** liegt der Vortrag (ca. 15 Minuten, vier Vortragende, 8 Folien). Die Folien enthalten nur Stichpunkte, erklärt wird mündlich. Die Sprechtexte sind in die Seite eingebaut.
+
+| Folie | Inhalt | Wer | Zeit |
+|---|---|---|---|
+| 1 | Titel (mit Live-Animation) | Philip | 1,5 min |
+| 2 | Was besagt das Gesetz? Fahrstrahl, Perihel, Aphel | Philip | 1,5 min |
+| 3 | Zwei Monate im Vergleich (Animation, Frage ans Publikum) | Tim | 2,5 min |
+| 4 | Die Formel ΔA/Δt = konstant (Animation ganzer Umlauf) | Tim | 1,5 min |
+| 5 | Sonnennähe und Sonnenferne (Animation Tempo) | Mika | 3,5 min |
+| 6 | Warum ist das Gesetz wichtig? Erde, Kometen, Satelliten | Mathis | 1,5 min |
+| 7 | Das Wichtigste in Kürze | Mathis | 1 min |
+| 8 | QR-Code zur Lernseite | Mathis | 1,5 min |
+
+Zusammen ca. 14,5 Minuten plus Fragen.
+
+**Vortragen:** Laptop an den Beamer, Präsentation öffnen, `F` für Vollbild. Weiter mit `→`, Leertaste oder einer Presenter-Fernbedienung.
+**Referentenansicht:** `R` öffnet ein zweites Fenster mit Sprechtext, nächster Folie, Sprecherwechsel und Uhr. Dieses Fenster bleibt auf dem Laptop, das Folienfenster kommt auf den Beamer (Bildschirm erweitern, nicht spiegeln). Beide Fenster blättern gemeinsam.
+**Üben:** `N` zeigt den Sprechtext unter der Folie. `O` öffnet die Übersicht, dort lassen sich alle Sprechtexte drucken. `?` zeigt alle Tasten.
+
+Die Namen der Vortragenden stehen einmal oben in `js/praesentation.js` (`NAMEN`) und werden überall eingesetzt, auch in den Sprechtexten.
 
 Die Flächenwerte in der Animation werden aus den gezeichneten Flächen **gemessen**, nicht vorgegeben. Die Bahn ist zur Verdeutlichung gestreckt (e = 0,6), die Zahlen gelten für eine Bahn von der Größe der Erdbahn.
 
@@ -23,7 +47,7 @@ Die Flächenwerte in der Animation werden aus den gezeichneten Flächen **gemess
 - Reines HTML, CSS und JavaScript: **kein Framework, kein Build-Schritt, keine Abhängigkeiten**.
 - Alle Pfade sind relativ, deshalb läuft die Seite unter `https://<name>.github.io/<repo>/` ohne Anpassung, und auch offline per Doppelklick auf `index.html`.
 - Keine externen Dienste: Schrift lokal eingebunden (Archivo, SIL Open Font License), keine Cookies, kein Tracking.
-- Ladegröße insgesamt etwa 170 KB.
+- Ladegröße der Lernseite etwa 170 KB, die Präsentation lädt zusätzlich rund 95 KB.
 
 ```
 index.html              die Seite (alle Texte)
@@ -32,9 +56,12 @@ js/physik.js            Bahnberechnung (Kepler-Gleichung, Flächen, Geschwindigk
 js/labor.js             die interaktive Animation
 js/grafiken.js          Erklärgrafiken
 js/quiz.js              Quiz (Fragen und Erklärungen stehen oben in der Datei)
+js/folien-szenen.js     Live-Animationen der Präsentation (Canvas, rechnet mit physik.js)
+js/praesentation.js     Präsentation: Blättern, Referentenansicht, Sprechtexte, Übersicht
+css/praesentation.css   Gestaltung der Präsentation
 fonts/                  Schrift + Lizenz
 bilder/sterne.svg       Sternenhimmel
-praesentation/          QR-Code für die Präsentationsfolie (SVG und PNG)
+praesentation/          Präsentation (index.html mit Folien und Sprechtexten) und QR-Code
 tests/                  Physik-Tests und Browser-Prüfung
 .nojekyll               sagt GitHub Pages: Dateien unverändert ausliefern
 ```
@@ -44,6 +71,7 @@ tests/                  Physik-Tests und Browser-Prüfung
 ```bash
 npm test                      # Physik-Tests (nur Node.js nötig): gleiche Flächen, Geschwindigkeiten, Kepler-Gleichung
 node tests/browser-check.js   # Browser-Prüfung (braucht Playwright): 8 Gerätegrößen, alle Knöpfe, ganzes Quiz,
+                              # Präsentation auf 5 Bildschirmgrößen, Blättern, Referentenansicht,
                               # keine Konsolenfehler, keine externen Anfragen, läuft unter dem Unterpfad wie auf GitHub Pages
 ```
 
@@ -57,7 +85,7 @@ Mit einem kostenlosen GitHub-Konto funktioniert GitHub Pages nur für **öffentl
 
 Änderungen: Dateien bearbeiten, auf `main` committen – GitHub Pages aktualisiert die Seite automatisch.
 
-**QR-Code:** `praesentation/qr-code.png` (oder `.svg`) zeigt auf die Adresse oben und kann direkt auf die Präsentationsfolie. Falls das Repository umbenannt wird, ändert sich die Adresse und der QR-Code muss neu erzeugt werden.
+**QR-Code:** `praesentation/qr-code.svg` (und `.png`) zeigt auf die Adresse oben und erscheint auf der letzten Folie der Präsentation. Falls das Repository umbenannt wird, ändert sich die Adresse und der QR-Code muss neu erzeugt werden.
 
 ## Quellen
 

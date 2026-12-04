@@ -257,6 +257,132 @@ const warteBisFertig = (page) => page.waitForFunction(() => !document.querySelec
     await ctx.close();
   }
 
+  /* 5. Präsentation */
+  const purl = url + "praesentation/";
+  const PRAES_GERAETE = [
+    ["Beamer 1920", { viewport: { width: 1920, height: 1080 } }],
+    ["Laptop 1366", { viewport: { width: 1366, height: 768 } }],
+    ["Beamer 1024×768", { viewport: { width: 1024, height: 768 } }],
+    ["iPad quer", { ...devices["iPad (gen 7) landscape"] }],
+    ["iPhone 13 quer", { ...devices["iPhone 13 landscape"] }],
+  ];
+  for (const [name, opt] of PRAES_GERAETE) {
+    console.log("\nPräsentation: " + name);
+    const { ctx, page, probleme, extern } = await neueSeite(browser, opt, purl);
+    pruefe(probleme.length === 0, "keine Konsolenfehler, keine fehlenden Dateien", probleme);
+    pruefe(extern.length === 0, "keine Anfragen an fremde Server", extern);
+    const fehlerFolien = [];
+    for (let i = 0; i < 8; i++) {
+      await page.evaluate((i) => window.Praesentation.zeige(i), i);
+      const r = await page.evaluate(() => {
+        const lw = document.getElementById("leinwand").getBoundingClientRect();
+        const s = lw.width / 1920;
+        const folie = document.querySelector(".folie.aktiv");
+        const raus = [];
+        folie.querySelectorAll("h1, h2, h3, p, li, dt, dd, blockquote, canvas, img, .formel-karte, .karte, .qr-karte").forEach((el) => {
+          const b = el.getBoundingClientRect();
+          if (b.width === 0) return;
+          if (b.left < lw.left + 60 * s || b.right > lw.right - 60 * s + 1 || b.top < lw.top + 40 * s || b.bottom > lw.top + 1000 * s) raus.push(el.tagName + ": " + el.textContent.trim().slice(0, 30));
+          if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== "visible") raus.push("abgeschnitten: " + el.textContent.trim().slice(0, 30));
+        });
+        const imFenster = lw.left >= -1 && lw.top >= -1 && lw.right <= innerWidth + 1 && lw.bottom <= innerHeight + 1;
+        const leer = Array.from(folie.querySelectorAll("canvas")).filter((c) => {
+          const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+          for (let k = 3; k < d.length; k += 4 * 97) if (d[k] > 0) return false;
+          return true;
+        }).length;
+        return { raus, imFenster, leer };
+      });
+      if (r.raus.length || !r.imFenster || r.leer) fehlerFolien.push({ folie: i + 1, ...r });
+    }
+    pruefe(fehlerFolien.length === 0, "alle 8 Folien: ganz sichtbar, nichts läuft über den Rand, Animationen gezeichnet", fehlerFolien);
+    await ctx.close();
+  }
+
+  console.log("\nPräsentation: Bedienung");
+  {
+    const { ctx, page, probleme } = await neueSeite(browser, { viewport: { width: 1440, height: 900 } }, purl);
+    const nr = () => page.evaluate(() => window.Praesentation.aktuell() + 1);
+    pruefe((await page.locator(".folie").count()) === 8, "8 Folien");
+    pruefe(await nr() === 1 && (await page.locator(".folie.aktiv").count()) === 1, "Start auf Folie 1, genau eine Folie sichtbar");
+    pruefe((await text(page, ".namen")).replace(/\s+/g, " ").trim() === "Philip Tim Mika Mathis", "Namen der Vortragenden auf der Titelfolie");
+    await page.keyboard.press("ArrowRight");
+    pruefe(await nr() === 2 && (await page.evaluate(() => location.hash)) === "#2", "Pfeil rechts: Folie 2, Adresse #2");
+    await page.keyboard.press("PageDown");
+    pruefe(await nr() === 3, "Bild ab (Presenter-Fernbedienung): weiter");
+    await page.keyboard.press("PageUp");
+    pruefe(await nr() === 2, "Bild auf: zurück");
+    await page.keyboard.press("End");
+    pruefe(await nr() === 8, "Ende: letzte Folie");
+    pruefe(await page.locator(".folie.aktiv .qr-karte img").evaluate((i) => i.complete && i.naturalWidth > 0), "QR-Code auf der letzten Folie geladen");
+    await page.keyboard.press("ArrowRight");
+    pruefe(await nr() === 8, "nach der letzten Folie geht es nicht weiter");
+    await page.keyboard.press("Home");
+    await page.keyboard.press("5");
+    pruefe(await nr() === 5, "Zifferntaste 5: Folie 5");
+    await page.click('.leiste [data-aktion="zurueck"]');
+    pruefe(await nr() === 4, "Knopf in der Leiste: zurück");
+
+    await page.keyboard.press("3");
+    await page.keyboard.press("n");
+    pruefe(await page.locator("#notizfeld").isVisible(), "N blendet den Sprechtext ein");
+    pruefe(/Danke, Philip!/.test(await text(page, "#nf-text")) && /Tim/.test(await text(page, "#nf-sprecher")), "Sprechtext und Sprecher passen zur Folie", await text(page, "#nf-sprecher"));
+    const passt = await page.evaluate(() => document.getElementById("leinwand").getBoundingClientRect().bottom <= document.getElementById("notizfeld").getBoundingClientRect().top + 1);
+    pruefe(passt, "Folie wird kleiner und bleibt über dem Sprechtext");
+    await page.keyboard.press("n");
+
+    await page.keyboard.press("o");
+    pruefe(await page.locator("#uebersicht").isVisible() && (await page.locator(".ue-folie").count()) === 8, "O öffnet die Übersicht mit 8 Folien");
+    pruefe(/Gesamt ca\. 14,5 min/.test(await text(page, "#ue-gesamt")), "Übersicht nennt die Gesamtzeit (14,5 min + Fragen)", await text(page, "#ue-gesamt"));
+    await page.locator(".ue-folie").nth(5).click();
+    pruefe(await nr() === 6 && !(await page.locator("#uebersicht").isVisible()), "Klick in der Übersicht springt zu Folie 6");
+    await page.keyboard.press("b");
+    pruefe(await page.locator(".buehne.schwarz").count() === 1, "B schaltet schwarz");
+    await page.keyboard.press("b");
+    pruefe((await page.locator("#druck h3").count()) === 8 && /Danke, Mika!/.test(await page.locator("#druck").textContent()), "Druckfassung enthält alle 8 Sprechtexte");
+
+    // Referentenansicht in einem zweiten Fenster
+    const ref = await ctx.newPage();
+    ref.on("pageerror", (e) => probleme.push("Referent: " + e.message));
+    await ref.goto(purl + "?ansicht=referent", { waitUntil: "networkidle" });
+    await ref.waitForFunction(() => window.Praesentation.aktuell() === 5);
+    pruefe(true, "Referentenansicht übernimmt die aktuelle Folie (6)");
+    pruefe(/Mathis/.test(await text(ref, "#ref-sprecher")) && /Als Nächstes/.test(await text(ref, "#ref-naechste")), "Referentenansicht zeigt Sprecher und nächste Folie");
+    await ref.click('.ref-steuerung [data-aktion="weiter"]');
+    await page.waitForFunction(() => window.Praesentation.aktuell() === 6, null, { timeout: 3000 }).catch(() => {});
+    pruefe(await nr() === 7, "Weiter in der Referentenansicht blättert die Beamer-Folie mit");
+    await page.keyboard.press("ArrowLeft");
+    await ref.waitForFunction(() => window.Praesentation.aktuell() === 5, null, { timeout: 3000 }).catch(() => {});
+    pruefe((await ref.evaluate(() => window.Praesentation.aktuell())) === 5, "und umgekehrt");
+    pruefe(probleme.length === 0, "keine Fehler bei der Bedienung", probleme);
+    await ctx.close();
+  }
+
+  console.log("\nPräsentation: Animationen laufen");
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } });
+    const page = await ctx.newPage();
+    await page.goto(purl + "#3", { waitUntil: "networkidle" });
+    const bild = () => page.evaluate(() => document.querySelector(".folie.aktiv canvas").toDataURL());
+    const a = await bild();
+    await page.waitForTimeout(700);
+    pruefe(a !== (await bild()), "Animation auf Folie 3 bewegt sich");
+    await page.keyboard.press("p");
+    const b = await bild();
+    await page.waitForTimeout(500);
+    pruefe(b === (await bild()), "P hält die Animation an");
+    await ctx.close();
+  }
+
+  console.log("\nLernseite verlinkt die Präsentation");
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } });
+    const page = await ctx.newPage();
+    await page.goto(url, { waitUntil: "networkidle" });
+    pruefe((await page.locator('a[href="praesentation/"]').count()) >= 1, "Link zur Präsentation vorhanden");
+    await ctx.close();
+  }
+
   await browser.close();
   s.close();
   console.log(fehlerZahl === 0 ? "\nAlle Prüfungen bestanden." : "\n" + fehlerZahl + " Prüfung(en) fehlgeschlagen.");

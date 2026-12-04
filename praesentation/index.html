@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Präsentation: Das 2. Keplersche Gesetz – der Flächensatz</title>
+  <meta name="description" content="Schulpräsentation zum 2. Keplerschen Gesetz mit Live-Animationen, Stichpunkten und Sprechtexten für vier Vortragende.">
+  <meta name="theme-color" content="#050b1f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/praesentation.css">
+</head>
+<body data-ansicht="publikum">
+  <!-- Namen der Vortragenden stehen in js/praesentation.js (NAMEN) und werden überall eingesetzt. -->
+  <div class="rahmen">
+    <div class="buehne" id="buehne">
+      <div class="leinwand" id="leinwand" aria-roledescription="Präsentation" aria-label="Das 2. Keplersche Gesetz">
+
+        <!-- Folie 1 -->
+        <section class="folie folie-start" data-person="1" data-minuten="1.5" data-titel="Titel" aria-roledescription="Folie">
+          <div class="titel-text">
+            <p class="kicker auftritt" style="--i:0">Physik · Klasse 10</p>
+            <h1 class="auftritt" style="--i:1">Das 2.&nbsp;Keplersche Gesetz</h1>
+            <p class="unterzeile auftritt" style="--i:2">Der Flächensatz: gleiche Zeiten, gleiche Flächen</p>
+            <ul class="namen auftritt" style="--i:3" aria-label="Vortragende">
+              <li data-person="1"><span data-name="1">Philip</span></li>
+              <li data-person="2"><span data-name="2">Tim</span></li>
+              <li data-person="3"><span data-name="3">Mika</span></li>
+              <li data-person="4"><span data-name="4">Mathis</span></li>
+            </ul>
+          </div>
+          <canvas data-szene="titel" class="auftritt" style="--i:1" role="img" aria-label="Ein Planet umrundet die Sonne auf einer gestreckten Ellipse. In jedem Monat überstreicht er eine gleich große Fläche, die Flächen färben sich nacheinander ein."></canvas>
+          <aside class="notiz">
+            <p>Guten Morgen! Wir sind <span data-name="1">Philip</span>, <span data-name="2">Tim</span>, <span data-name="3">Mika</span> und <span data-name="4">Mathis</span>, und wir stellen euch heute das zweite Keplersche Gesetz vor, auch Flächensatz genannt.</p>
+            <p>Entdeckt hat es Johannes Kepler. Er hat um 1600 in Prag gearbeitet und dort die sehr genauen Beobachtungen des Planeten Mars von Tycho Brahe ausgewertet, und das alles noch ohne Fernrohr. Dabei hat er gemerkt: Planeten laufen nicht auf perfekten Kreisen, wie man damals dachte, sondern auf Ellipsen, also auf gestreckten Kreisen. Und die Sonne steht dabei nicht in der Mitte, sondern etwas seitlich, in einem sogenannten Brennpunkt. 1609 hat Kepler das veröffentlicht, zusammen mit dem Gesetz, um das es heute geht.</p>
+            <p>Habt ihr euch schon mal gefragt, ob die Erde eigentlich immer gleich schnell um die Sonne fliegt? Die Antwort ist: nein. Mal ist sie schneller, mal langsamer. Und genau das erklärt der Flächensatz.</p>
+            <p>Am Ende zeigen wir euch noch unsere Lernseite, auf der ihr das alles selbst ausprobieren könnt.</p>
+          </aside>
+        </section>
+
+        <!-- Folie 2 -->
+        <section class="folie" data-person="1" data-minuten="1.5" data-titel="Was besagt das 2. Keplersche Gesetz?" aria-roledescription="Folie">
+          <h2 class="folie-titel auftritt" style="--i:0">Was besagt das 2.&nbsp;Keplersche Gesetz?</h2>
+          <div class="raster raster-begriffe">
+            <div class="spalte">
+              <blockquote class="gesetz auftritt" style="--i:1">In gleichen Zeitabschnitten überstreicht die Verbindungslinie zwischen Sonne und Planet gleich große Flächen.</blockquote>
+              <dl class="begriffe">
+                <div class="auftritt" style="--i:2"><dt>Fahrstrahl</dt><dd>Verbindungslinie Sonne – Planet</dd></div>
+                <div class="auftritt" style="--i:3"><dt>Perihel</dt><dd>sonnennächster Punkt</dd></div>
+                <div class="auftritt" style="--i:4"><dt>Aphel</dt><dd>sonnenfernster Punkt</dd></div>
+              </dl>
+            </div>
+            <canvas data-szene="begriffe" class="auftritt" style="--i:2" role="img" aria-label="Ellipsenbahn mit Sonne, Planet, Perihel und Aphel. Der Fahrstrahl wandert mit dem Planeten und überstreicht eine Fläche. Die Fläche des letzten Monats ist immer 8,3 Prozent der Ellipse."></canvas>
+          </div>
+          <aside class="notiz">
+            <p>Jetzt zum eigentlichen Gesetz. Es lautet: In gleichen Zeitabschnitten überstreicht die Verbindungslinie zwischen Sonne und Planet gleich große Flächen. Das klingt erst mal kompliziert, deshalb schauen wir uns die Begriffe einzeln an.</p>
+            <p>Die Verbindungslinie zwischen Sonne und Planet nennt man Fahrstrahl. Ihr könnt euch das wie einen Scheibenwischer vorstellen, der an der Sonne festgemacht ist und immer mit dem Planeten mitwandert. Während der Planet weiterfliegt, wischt der Fahrstrahl über eine Fläche. Das ist die rote Fläche in der Animation, und genau das meint man mit „überstreichen“.</p>
+            <p>Außerdem gibt es zwei besondere Punkte auf der Bahn: Den Punkt, an dem der Planet der Sonne am nächsten ist, nennt man Perihel. Den Punkt, an dem er am weitesten weg ist, nennt man Aphel.</p>
+            <p>Das Gesetz sagt also: Egal, wo der Planet gerade ist, in einem Monat wischt der Fahrstrahl immer eine gleich große Fläche. Unten seht ihr: Es sind immer 8,3 Prozent der Ellipse. Was das genau bedeutet, zeigt euch jetzt <span data-name="2">Tim</span>.</p>
+          </aside>
+        </section>
+
+        <!-- Folie 3 -->
+        <section class="folie" data-person="2" data-minuten="2.5" data-titel="Zwei Monate im Vergleich" aria-roledescription="Folie">
+          <h2 class="folie-titel auftritt" style="--i:0">Zwei Monate im Vergleich</h2>
+          <div class="raster raster-bild-links">
+            <canvas data-szene="vergleich" class="auftritt" style="--i:1" role="img" aria-label="Vergleich zweier gleich langer Zeitabschnitte: Abschnitt A nah an der Sonne ist kurz und breit, Abschnitt B weit weg ist lang und schmal. Beide Flächen sind je 8,3 Prozent der Ellipse."></canvas>
+            <div class="spalte punkte">
+              <div class="gruppe auftritt" style="--i:2">
+                <h3 class="farbe-a">A: nah an der Sonne</h3>
+                <ul><li>kurz und breit</li><li>langer Weg = schnell</li></ul>
+              </div>
+              <div class="gruppe auftritt" style="--i:3">
+                <h3 class="farbe-b">B: weit weg von der Sonne</h3>
+                <ul><li>lang und schmal</li><li>kurzer Weg = langsam</li></ul>
+              </div>
+              <p class="merksatz auftritt" style="--i:4">Gleiche Zeit → gleiche Fläche</p>
+            </div>
+          </div>
+          <aside class="notiz">
+            <p class="regie">Animation laufen lassen und kurz zeigen.</p>
+            <p>Danke, <span data-name="1">Philip</span>! Schauen wir uns das an einem Beispiel an. Ihr seht hier eine Planetenbahn. Wir haben die Ellipse absichtlich stark gestreckt, damit man den Effekt gut sieht. Echte Planetenbahnen sind fast kreisrund.</p>
+            <p>Wir vergleichen zwei Zeitabschnitte, die genau gleich lang sind, nämlich jeweils einen Monat. Abschnitt A liegt nah an der Sonne, Abschnitt B weit draußen.</p>
+            <p>Kurze Frage an euch: Was glaubt ihr, welche Fläche ist größer, A oder B? Wer meint A? Wer meint B? Und wer meint, beide sind gleich groß?</p>
+            <p class="regie">Kurz Handzeichen abwarten. Tipp: Mit einem Klick auf die Animation könnt ihr sie anhalten.</p>
+            <p>Achtet mal auf die Form der beiden Flächen. A ist kurz und breit, wie ein dickes Tortenstück. Hier ist der Planet nah an der Sonne, der Fahrstrahl ist kurz, und der Planet legt in dem Monat einen langen Weg zurück. B ist lang und schmal, wie eine dünne Pizzaecke. Hier ist der Fahrstrahl lang, aber der Planet kommt nur ein kleines Stück voran.</p>
+            <p>Und jetzt das Entscheidende: In der Animation seht ihr die Balken. Beide Flächen sind genau gleich groß, jeweils 8,3 Prozent der ganzen Ellipse. Das ist ein Zwölftel, weil ein Monat ein Zwölftel des Jahres ist. Die Form ist völlig unterschiedlich, die Größe ist gleich. Genau das ist der Flächensatz.</p>
+          </aside>
+        </section>
+
+        <!-- Folie 4 -->
+        <section class="folie" data-person="2" data-minuten="1.5" data-titel="Der Flächensatz als Formel" aria-roledescription="Folie">
+          <h2 class="folie-titel auftritt" style="--i:0">Der Flächensatz als Formel</h2>
+          <div class="raster raster-bild-rechts">
+            <div class="spalte">
+              <div class="formel-karte auftritt" style="--i:1" role="img" aria-label="Delta A durch Delta t gleich konstant">
+                <span class="bruch" aria-hidden="true"><span>ΔA</span><span class="bruchstrich"></span><span>Δt</span></span>
+                <span class="gleich" aria-hidden="true">=</span>
+                <span class="konstant" aria-hidden="true">konstant</span>
+              </div>
+              <dl class="legende">
+                <div class="auftritt" style="--i:2"><dt>ΔA</dt><dd>überstrichene Fläche</dd></div>
+                <div class="auftritt" style="--i:3"><dt>Δt</dt><dd>Zeit dafür</dd></div>
+                <div class="auftritt" style="--i:4"><dt>konstant</dt><dd>überall gleich</dd></div>
+              </dl>
+              <p class="merksatz auftritt" style="--i:5">Gleiche Zeit → gleiche Fläche<br>Doppelte Zeit → doppelte Fläche</p>
+            </div>
+            <canvas data-szene="umlauf" class="auftritt" style="--i:2" role="img" aria-label="Ein ganzer Umlauf in zwölf Monate geteilt: Alle zwölf Flächen sind gleich groß, die Wege pro Monat sind sehr verschieden. Zwei Balkendiagramme zeigen Fläche und Weg je Monat."></canvas>
+          </div>
+          <aside class="notiz">
+            <p>Man kann das Gesetz auch als Formel schreiben: Delta A durch Delta t gleich konstant. Keine Angst, das ist einfacher, als es aussieht.</p>
+            <p>Das Zeichen Delta bedeutet einfach „ein Stück von“. Delta A ist also ein Stück Fläche, und Delta t ist die Zeit, die der Planet dafür braucht. Der Bruch bedeutet: Fläche pro Zeit. Und „konstant“ heißt: Dieser Wert ist überall auf der Bahn gleich groß.</p>
+            <p>Daraus folgt: Gleiche Zeit bedeutet gleiche Fläche. Und doppelte Zeit bedeutet doppelte Fläche.</p>
+            <p>Rechts seht ihr einen ganzen Umlauf, aufgeteilt in zwölf Monate. Jedes Feld entsteht in genau einem Monat, und alle zwölf Felder sind gleich groß. Unten seht ihr das noch einmal als Diagramm: Die Flächen sind alle gleich hoch. Die Wege, die der Planet in jedem Monat zurücklegt, sind dagegen total unterschiedlich.</p>
+            <p>Und da steckt eine spannende Frage drin: Warum ist der Planet mal schnell und mal langsam? Das erklärt euch jetzt <span data-name="3">Mika</span>.</p>
+          </aside>
+        </section>
+
+        <!-- Folie 5 -->
+        <section class="folie" data-person="3" data-minuten="3.5" data-titel="Sonnennähe und Sonnenferne" aria-roledescription="Folie">
+          <h2 class="folie-titel auftritt" style="--i:0">Sonnennähe und Sonnenferne</h2>
+          <div class="raster raster-bild-links">
+            <canvas data-szene="tempo" class="auftritt" style="--i:1" role="img" aria-label="Der Planet läuft einmal um die Sonne. Ein Pfeil zeigt seine Geschwindigkeit, Punkte markieren jeden halben Monat. Nah an der Sonne liegen die Punkte weit auseinander, weit draußen dicht beieinander."></canvas>
+            <div class="spalte punkte">
+              <div class="gruppe auftritt" style="--i:2">
+                <h3 class="farbe-sonne">Kurzer Fahrstrahl</h3>
+                <ul><li>gleiche Fläche → längerer Weg</li><li>also schneller</li></ul>
+              </div>
+              <div class="gruppe auftritt" style="--i:3">
+                <h3 class="farbe-a">Auf dem Weg zur Sonne</h3>
+                <ul><li>Anziehung zieht mit</li><li>Planet wird schneller</li></ul>
+              </div>
+              <div class="gruppe auftritt" style="--i:4">
+                <h3 class="farbe-b">Auf dem Weg weg von der Sonne</h3>
+                <ul><li>Anziehung bremst</li><li>Planet wird langsamer</li></ul>
+              </div>
+            </div>
+          </div>
+          <aside class="notiz">
+            <p class="regie">Animation laufen lassen.</p>
+            <p>Danke, <span data-name="2">Tim</span>! Warum ist der Planet in Sonnennähe schneller? Dafür gibt es zwei Erklärungen.</p>
+            <p>Die erste ist eine einfache geometrische Überlegung. Am sonnennächsten Punkt sieht die Fläche, die der Fahrstrahl in kurzer Zeit überstreicht, fast aus wie ein schmales Dreieck. Die eine Seite ist der Fahrstrahl, also der Abstand zur Sonne. Die andere Seite ist der Weg, den der Planet in dieser Zeit zurücklegt. Die Fläche eines solchen Dreiecks ist ein halb mal Abstand mal Weg, das kennt ihr aus dem Matheunterricht. Wenn die Fläche gleich groß bleiben soll, der Abstand aber nur halb so groß ist, dann muss der Weg doppelt so lang sein. Und wer in derselben Zeit einen doppelt so langen Weg schafft, ist doppelt so schnell. Kurzer Fahrstrahl heißt also: langer Weg, also schnell.</p>
+            <p>Die zweite Erklärung hat mit der Anziehungskraft der Sonne zu tun. In der Animation seht ihr den Planeten auf seiner Bahn. Der weiße Pfeil zeigt, wie schnell er gerade ist. Die Punkte zeigen, wo der Planet jeden halben Monat war. Nah an der Sonne liegen sie weit auseinander, weit draußen ganz dicht beieinander.</p>
+            <p>Die Sonne zieht den Planeten immer zu sich hin. Wenn sich der Planet der Sonne nähert, zieht sie ihn ein Stück in seine Bewegungsrichtung mit, und er wird schneller. Das ist wie bei einem Fahrrad, das einen Berg hinunterrollt. Wenn er sich wieder entfernt, bremst ihn die Anziehung, und er wird langsamer, wie ein Fahrrad bergauf.</p>
+            <p>In unserem gestreckten Beispiel ist der Planet in Sonnennähe sogar viermal so schnell wie in Sonnenferne: fast 60 Kilometer pro Sekunde gegenüber etwa 15. Bei der Erde ist der Unterschied viel kleiner, weil ihre Bahn fast ein Kreis ist. Sie fliegt im Januar mit gut 30 Kilometern pro Sekunde und im Juli mit etwa 29.</p>
+            <p>Was das für uns bedeutet, erzählt euch jetzt <span data-name="4">Mathis</span>.</p>
+          </aside>
+        </section>
+
+        <!-- Folie 6 -->
+        <section class="folie" data-person="4" data-minuten="1.5" data-titel="Warum ist das Gesetz wichtig?" aria-roledescription="Folie">
+          <h2 class="folie-titel auftritt" style="--i:0">Warum ist das Gesetz wichtig?</h2>
+          <div class="raster raster-drei">
+            <article class="karte auftritt" style="--i:1">
+              <h3>Die Erde</h3>
+              <canvas data-szene="erde" role="img" aria-label="Die Erdbahn ist fast ein Kreis. Im Januar ist die Erde der Sonne am nächsten und am schnellsten, im Juli etwas langsamer."></canvas>
+              <ul><li>im Januar am schnellsten</li><li>Sommerhalbjahr ≈&nbsp;1&nbsp;Woche länger</li></ul>
+            </article>
+            <article class="karte auftritt" style="--i:2">
+              <h3>Kometen</h3>
+              <canvas data-szene="komet" role="img" aria-label="Ein Komet auf einer sehr stark gestreckten Bahn: An der Sonne rast er vorbei, weit draußen kriecht er."></canvas>
+              <ul><li>nah an der Sonne: ≈&nbsp;55&nbsp;km/s</li><li>weit draußen: unter 1&nbsp;km/s</li></ul>
+            </article>
+            <article class="karte auftritt" style="--i:3">
+              <h3>Monde und Satelliten</h3>
+              <canvas data-szene="satellit" role="img" aria-label="Ein Satellit kreist auf einer elliptischen Bahn um einen Planeten und ist in Planetennähe schneller."></canvas>
+              <ul><li>gilt für alles, was kreist</li><li>Grund: die Anziehung (Newton)</li></ul>
+            </article>
+          </div>
+          <aside class="notiz">
+            <p>Danke, <span data-name="3">Mika</span>! Warum ist dieses Gesetz eigentlich wichtig?</p>
+            <p>Erstens betrifft es uns direkt: Die Erde ist Anfang Januar der Sonne am nächsten und dann auch am schnellsten. Deshalb ist bei uns das Sommerhalbjahr, also die Zeit von Frühlingsanfang bis Herbstanfang, ungefähr eine Woche länger als das Winterhalbjahr. Übrigens: Dass es im Januar trotzdem kalt ist, liegt daran, dass die Jahreszeiten durch die Neigung der Erdachse entstehen und nicht durch den Abstand zur Sonne.</p>
+            <p>Zweitens erklärt das Gesetz, warum Kometen so plötzlich auftauchen. Der Halleysche Komet hat eine extrem gestreckte Bahn. In Sonnennähe rast er mit rund 55 Kilometern pro Sekunde vorbei, weit draußen kriecht er mit weniger als einem Kilometer pro Sekunde. Deshalb sehen wir ihn nur alle 76 Jahre für kurze Zeit.</p>
+            <p>Und drittens gilt das Gesetz nicht nur für Planeten, sondern für alles, was um etwas kreist: für Monde und auch für Satelliten um die Erde. Isaac Newton hat später gezeigt, warum: Die Anziehungskraft zeigt immer genau zu dem Körper in der Mitte.</p>
+          </aside>
+        </section>
+
+        <!-- Folie 7 -->
+        <section class="folie" data-person="4" data-minuten="1" data-titel="Das Wichtigste in Kürze" aria-roledescription="Folie">
+          <h2 class="folie-titel auftritt" style="--i:0">Das Wichtigste in Kürze</h2>
+          <div class="raster raster-zusammenfassung">
+            <ol class="kernsaetze">
+              <li class="auftritt" style="--i:1">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="34" ry="27" fill="none" stroke="#a8b4d2" stroke-width="3.5"/><circle cx="29.6" cy="50" r="7" fill="#ffc857"/></svg>
+                <span>Planeten laufen auf Ellipsen, Sonne im Brennpunkt</span>
+              </li>
+              <li class="auftritt" style="--i:2">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="34" ry="27" fill="none" stroke="#a8b4d2" stroke-width="2.5"/><path d="M29.6 50 L18.5 31 A34 27 0 0 0 18.5 69 Z" fill="#ff8461" opacity=".85"/><path d="M29.6 50 L84 55.2 A34 27 0 0 0 84 44.8 Z" fill="#3fd8c4" opacity=".85"/><circle cx="29.6" cy="50" r="5" fill="#ffc857"/></svg>
+                <span>Gleiche Zeiten → gleiche Flächen</span>
+              </li>
+              <li class="auftritt" style="--i:3">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 40 H70" stroke="#ff8461" stroke-width="6" stroke-linecap="round"/><path d="M68 30 L82 40 L68 50 Z" fill="#ff8461"/><path d="M22 64 H40" stroke="#3fd8c4" stroke-width="6" stroke-linecap="round"/><path d="M38 55 L51 64 L38 73 Z" fill="#3fd8c4"/></svg>
+                <span>Sonnennähe: schnell, Sonnenferne: langsam</span>
+              </li>
+              <li class="auftritt" style="--i:4">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="54" cy="50" rx="32" ry="22" fill="none" stroke="#a8b4d2" stroke-width="3"/><circle cx="44" cy="50" r="14" fill="#5a9cf0"/><circle cx="86" cy="50" r="6.5" fill="#dde8ff"/></svg>
+                <span>Gilt für Planeten, Kometen, Monde, Satelliten</span>
+              </li>
+            </ol>
+            <canvas data-szene="zwoelf" class="auftritt" style="--i:3" role="img" aria-label="Ein Umlauf in zwölf gleich große Flächen geteilt. Delta A durch Delta t gleich konstant."></canvas>
+          </div>
+          <aside class="notiz">
+            <p>Fassen wir zusammen.</p>
+            <p>Erstens: Planeten bewegen sich auf Ellipsen, und die Sonne steht in einem Brennpunkt.</p>
+            <p>Zweitens: In gleichen Zeiten überstreicht der Fahrstrahl gleich große Flächen. Das ist der Flächensatz, kurz: Delta A durch Delta t ist konstant. Das seht ihr rechts noch einmal: zwölf Monate, zwölf gleich große Flächen.</p>
+            <p>Drittens: Deshalb ist ein Planet nah an der Sonne schnell und weit weg langsam.</p>
+            <p>Und viertens: Das gilt nicht nur für Planeten, sondern auch für Kometen, Monde und Satelliten.</p>
+          </aside>
+        </section>
+
+        <!-- Folie 8 -->
+        <section class="folie folie-qr" data-person="4" data-minuten="1.5" data-titel="Jetzt seid ihr dran! (QR-Code)" aria-roledescription="Folie">
+          <svg class="qr-deko" viewBox="0 0 800 640" aria-hidden="true"><ellipse cx="400" cy="320" rx="380" ry="304"/><ellipse cx="400" cy="320" rx="300" ry="240"/></svg>
+          <div class="qr-text">
+            <h2 class="folie-titel auftritt" style="--i:0">Jetzt seid ihr dran!</h2>
+            <p class="qr-aufruf auftritt" style="--i:1">Scannt den QR-Code. Auf unserer Lernseite könnt ihr:</p>
+            <ul class="liste-gross">
+              <li class="auftritt" style="--i:2">die Planetenbewegung selbst steuern</li>
+              <li class="auftritt" style="--i:3">die überstrichenen Flächen vergleichen</li>
+              <li class="auftritt" style="--i:4">Sonnennähe und Sonnenferne entdecken</li>
+              <li class="auftritt" style="--i:5">zum Schluss das Quiz lösen</li>
+            </ul>
+            <p class="danke auftritt" style="--i:6">Vielen Dank fürs Zuhören!</p>
+          </div>
+          <a class="qr-karte auftritt" style="--i:2" href="../" title="Zur Lernseite">
+            <img src="qr-code.svg" width="540" height="540" alt="QR-Code zur Lernseite phiro4241.github.io/kepler-flaechensatz">
+            <span>phiro4241.github.io/kepler-flaechensatz</span>
+          </a>
+          <aside class="notiz">
+            <p class="regie">Folie stehen lassen, bis alle gescannt haben.</p>
+            <p>Zum Schluss haben wir noch etwas für euch vorbereitet: eine Lernseite, auf der ihr das alles selbst ausprobieren könnt. Scannt einfach den QR-Code mit eurem Handy.</p>
+            <p>Dort könnt ihr die Planetenbewegung selbst steuern und zwei Zeitabschnitte vergleichen. Ihr werdet sehen: Die Flächen sind immer gleich groß, auch wenn ihr die Abschnitte an ganz anderen Stellen der Bahn wählt. Ihr könnt beobachten, wie schnell der Planet in Sonnennähe und in Sonnenferne ist, und die Bahn sogar zu einem Kreis machen.</p>
+            <p>Ganz unten gibt es ein kurzes Quiz mit fünf Fragen. Probiert mal, ob ihr alle fünf richtig habt.</p>
+            <p>Vielen Dank fürs Zuhören! Habt ihr noch Fragen?</p>
+          </aside>
+        </section>
+
+        <div class="fuss-marke" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="13" ry="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.1 16 L3 16 A13 9.5 0 0 1 6.9 9.2 Z" fill="#ff8461"/><circle cx="7.1" cy="16" r="2.6" fill="#ffc857"/></svg>
+          <span>Keplers 2. Gesetz</span>
+        </div>
+        <div class="fuss-nummer" id="fuss-nummer" aria-hidden="true"></div>
+        <div class="fortschritt" aria-hidden="true"><span id="fortschritt"></span></div>
+      </div>
+      <div class="schwarzbild" aria-hidden="true"></div>
+    </div>
+
+    <!-- Sprechtext unter der Folie (zum Üben auf einem Bildschirm) -->
+    <aside class="notizfeld" id="notizfeld" aria-label="Sprechtext" hidden>
+      <div class="notizfeld-kopf"><span class="sprecher" id="nf-sprecher"></span><span id="nf-info"></span></div>
+      <div class="notizfeld-text" id="nf-text"></div>
+    </aside>
+
+    <!-- Referentenansicht (zweites Fenster) -->
+    <section class="referent" id="referent" aria-label="Referentenansicht" hidden>
+      <div class="ref-kopf">
+        <p class="sprecher sprecher-gross" id="ref-sprecher"></p>
+        <p class="ref-folie" id="ref-folie"></p>
+      </div>
+      <div class="ref-zeiten">
+        <div class="ref-uhr"><span>Gesamt</span><b id="ref-gesamt">0:00</b><small id="ref-plan">Ziel ca. 15:00</small></div>
+        <div class="ref-uhr"><span>Diese Folie</span><b id="ref-folienzeit">0:00</b><small id="ref-soll"></small></div>
+        <div class="ref-uhr-knoepfe">
+          <button type="button" class="knopf" id="ref-start">Uhr starten</button>
+          <button type="button" class="knopf knopf-leise" id="ref-null">Zurücksetzen</button>
+        </div>
+      </div>
+      <div class="ref-notiz" id="ref-notiz" tabindex="0" aria-live="polite"></div>
+      <p class="ref-naechste" id="ref-naechste"></p>
+      <div class="ref-steuerung">
+        <button type="button" class="knopf knopf-leise" data-aktion="zurueck">← Zurück</button>
+        <button type="button" class="knopf knopf-haupt" data-aktion="weiter">Weiter →</button>
+        <span class="ref-schrift">
+          <button type="button" class="knopf knopf-leise" id="ref-kleiner" aria-label="Sprechtext kleiner">A−</button>
+          <button type="button" class="knopf knopf-leise" id="ref-groesser" aria-label="Sprechtext größer">A+</button>
+        </span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Steuerleiste -->
+  <nav class="leiste" id="leiste" aria-label="Präsentation steuern">
+    <button type="button" class="lk" data-aktion="zurueck" aria-label="Vorherige Folie" title="Vorherige Folie (←)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <span class="zaehler" id="zaehler">1 / 8</span>
+    <button type="button" class="lk" data-aktion="weiter" aria-label="Nächste Folie" title="Nächste Folie (→)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <span class="trenner" aria-hidden="true"></span>
+    <button type="button" class="lk lk-text" data-aktion="uebersicht" title="Folienübersicht (O)">Übersicht</button>
+    <button type="button" class="lk lk-text" data-aktion="notizen" aria-pressed="false" title="Sprechtext unter der Folie (N)">Sprechtext</button>
+    <button type="button" class="lk lk-text" data-aktion="referent" title="Referentenansicht in neuem Fenster (R)">Referentenansicht</button>
+    <button type="button" class="lk" data-aktion="vollbild" aria-label="Vollbild" title="Vollbild (F)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+    </button>
+    <button type="button" class="lk" data-aktion="hilfe" aria-label="Tastenkürzel" title="Tastenkürzel (?)">?</button>
+    <span class="trenner" aria-hidden="true"></span>
+    <a class="lk lk-text" href="../">Zur Lernseite</a>
+  </nav>
+
+  <!-- Folienübersicht -->
+  <div class="ueberlagerung" id="uebersicht" role="dialog" aria-modal="true" aria-labelledby="ue-titel" hidden>
+    <div class="ue-box">
+      <div class="ue-kopf">
+        <h2 id="ue-titel">Folienübersicht</h2>
+        <p id="ue-gesamt"></p>
+        <button type="button" class="knopf knopf-leise" data-aktion="drucken">Sprechtexte drucken</button>
+        <button type="button" class="knopf knopf-leise schliessen" data-aktion="schliessen" aria-label="Übersicht schließen">✕</button>
+      </div>
+      <ol class="ue-liste" id="ue-liste"></ol>
+    </div>
+  </div>
+
+  <!-- Tastenkürzel -->
+  <div class="ueberlagerung" id="hilfe" role="dialog" aria-modal="true" aria-labelledby="hilfe-titel" hidden>
+    <div class="ue-box hilfe-box">
+      <div class="ue-kopf">
+        <h2 id="hilfe-titel">Bedienung</h2>
+        <button type="button" class="knopf knopf-leise schliessen" data-aktion="schliessen" aria-label="Schließen">✕</button>
+      </div>
+      <dl class="tasten">
+        <div><dt><kbd>→</kbd> <kbd>Leertaste</kbd> <kbd>Bild ↓</kbd></dt><dd>nächste Folie (funktioniert auch mit Presenter-Fernbedienungen)</dd></div>
+        <div><dt><kbd>←</kbd> <kbd>Bild ↑</kbd></dt><dd>vorherige Folie</dd></div>
+        <div><dt><kbd>1</kbd> … <kbd>8</kbd></dt><dd>direkt zu einer Folie</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Vollbild</dd></div>
+        <div><dt><kbd>R</kbd></dt><dd>Referentenansicht: Sprechtext, nächste Folie und Uhr in einem zweiten Fenster (z.&nbsp;B. auf dem Laptop, während der Beamer die Folien zeigt)</dd></div>
+        <div><dt><kbd>N</kbd></dt><dd>Sprechtext unter der Folie ein- und ausblenden (zum Üben)</dd></div>
+        <div><dt><kbd>O</kbd></dt><dd>Folienübersicht und Sprechtexte drucken</dd></div>
+        <div><dt><kbd>P</kbd> oder Klick auf eine Animation</dt><dd>Animation anhalten oder weiterlaufen lassen</dd></div>
+        <div><dt><kbd>B</kbd></dt><dd>Bildschirm schwarz schalten</dd></div>
+        <div><dt>Wischen</dt><dd>auf Tablet und Handy: nach links oder rechts wischen</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <p class="tipp" id="tipp" role="status">Weiter mit <kbd>→</kbd> · Vollbild <kbd>F</kbd> · Sprechtexte <kbd>R</kbd> · Hilfe <kbd>?</kbd></p>
+  <p class="nur-sr" id="ansage" aria-live="polite"></p>
+
+  <div class="druck" id="druck" aria-hidden="true"></div>
+
+  <script src="../js/physik.js"></script>
+  <script src="../js/folien-szenen.js"></script>
+  <script src="../js/praesentation.js"></script>
+</body>
+</html>
